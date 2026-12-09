@@ -122,20 +122,35 @@ describe("food diary service", () => {
         date: request.date,
         timezone: "America/Los_Angeles",
         entryCount: 1,
-        totals: { calories: 200, protein: 10, carbs: 30, fat: 4, fiber: null },
+        totals: {
+          calories: 200,
+          protein: 10,
+          carbs: 30,
+          fat: 4,
+          saturatedFat: null,
+          fiber: null,
+        },
         targets: {
           calories: 2300,
           protein: 170,
           carbs: 208,
           fat: 70,
+          saturatedFat: 20,
           fiber: 30,
         },
-        missingNutrients: ["fiber"],
+        missingNutrients: ["saturatedFat", "fiber"],
       });
       const fiber = await a.run("save_product", {
         product: {
           name: "Fiber oats",
-          nutrients: { calories: 100, protein: 5, carbs: 15, fat: 2, fiber: 3 },
+          nutrients: {
+            calories: 100,
+            protein: 5,
+            carbs: 15,
+            fat: 2,
+            saturatedFat: 0.5,
+            fiber: 3,
+          },
         },
       });
       await a.run("log_food", {
@@ -147,8 +162,15 @@ describe("food diary service", () => {
       expect(retry.replayed).toBe(true);
       expect(retry.todayStats).toMatchObject({
         entryCount: 2,
-        totals: { calories: 300, protein: 15, carbs: 45, fat: 6, fiber: 3 },
-        missingNutrients: ["fiber"],
+        totals: {
+          calories: 300,
+          protein: 15,
+          carbs: 45,
+          fat: 6,
+          saturatedFat: 0.5,
+          fiber: 3,
+        },
+        missingNutrients: ["saturatedFat", "fiber"],
       });
       const historical = await a.run("log_food", {
         ...request,
@@ -168,7 +190,14 @@ describe("food diary service", () => {
         date: "2028-01-02",
         timezone: "UTC",
         entryCount: 0,
-        totals: { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0 },
+        totals: {
+          calories: 0,
+          protein: 0,
+          carbs: 0,
+          fat: 0,
+          saturatedFat: 0,
+          fiber: 0,
+        },
         missingNutrients: [],
       });
     } finally {

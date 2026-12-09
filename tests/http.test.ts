@@ -228,7 +228,14 @@ describe("real MCP client pipeline", () => {
     );
     expect(savedResult.todayStats).toMatchObject({
       timezone: "America/Los_Angeles",
-      targets: { calories: 2100, protein: 160, carbs: 208, fat: 70, fiber: 30 },
+      targets: {
+        calories: 2100,
+        protein: 160,
+        carbs: 208,
+        fat: 70,
+        saturatedFat: 20,
+        fiber: 30,
+      },
     });
     expect((saved.structuredContent as any).result.todayStats).toEqual(
       savedResult.todayStats,
