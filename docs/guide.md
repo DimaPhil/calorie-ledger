@@ -21,7 +21,7 @@ On iPhone, open the app in Safari, choose **Share → Add to Home Screen**, and 
 
 ## MCP connection
 
-Every successful `log_food` response includes `todayStats`: account-local `date` and `timezone`, `entryCount`, `totals` and effective `targets` for calories (kcal), protein, carbs, fat and fiber (g), and `missingNutrients`. It is calculated with the log in the same transaction and refreshed on idempotent retries. Past-date logs still return today's totals. Missing fields are null; partially known totals are flagged rather than presented as complete. The agent skill formats these as a consistent four-card progress summary with consumed / target and percentage, followed by a fiber line. Text-only clients use a fixed compact bar layout.
+Every successful `log_food` response includes `todayStats`: account-local `date` and `timezone`, `entryCount`, `totals` and effective `targets` for calories (kcal), protein, carbs, fat, saturated fat and fiber (g), and `missingNutrients`. It is calculated with the log in the same transaction and refreshed on idempotent retries. Past-date logs still return today's totals. Missing fields are null; partially known totals are flagged rather than presented as complete. The agent skill formats these as a consistent six-card progress summary with consumed / target and percentage. Text-only clients use a fixed compact bar layout.
 
 For Claude's custom connector, enter **Calorie Ledger** and `https://calorie-ledger-six.vercel.app/mcp`, enable **Requires sign-in**, and leave **Client ID** and **Client secret** blank. Sign in with your existing Calorie Ledger account and approve access. No public signup is enabled. Revoke the connection under **Settings → Agent tokens** (the name starts with `OAuth:`).
 

@@ -680,7 +680,14 @@ export class Service {
         const date = DateTime.now().setZone(this.user.timezone).toISODate()!;
         const stats = await this.stats(date, date);
         const goals = await this.run("get_goals", { start: date, end: date });
-        const keys = ["calories", "protein", "carbs", "fat", "fiber"] as const;
+        const keys = [
+          "calories",
+          "protein",
+          "carbs",
+          "fat",
+          "saturatedFat",
+          "fiber",
+        ] as const;
         return {
           ...result,
           todayStats: {
